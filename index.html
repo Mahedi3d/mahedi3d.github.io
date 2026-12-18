@@ -738,6 +738,89 @@
       .profile-card, .profile-card img { min-height: 400px !important; }
     }
 
+
+    /* Mobile-First Responsive Polish (v9) */
+    @media (max-width: 768px) {
+      .container { padding: 0 14px !important; }
+      header { backdrop-filter: blur(16px) !important; }
+      header nav {
+        padding: 10px 0 !important;
+        overflow-x: auto;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      header nav::-webkit-scrollbar { display: none; }
+      .nav-links {
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+        font-size: 0.82rem !important;
+        white-space: nowrap;
+        padding: 0 4px;
+      }
+      .hero { padding: 28px 0 26px !important; }
+      .hero-bento { gap: 18px !important; }
+      .profile-card {
+        order: -1;
+        min-height: 340px !important;
+        border-radius: 20px !important;
+      }
+      .profile-card img {
+        min-height: 340px !important;
+        max-height: 410px !important;
+        object-position: center 12% !important;
+      }
+      .brand-hero-reveal {
+        font-size: clamp(1.65rem, 7.2vw, 2.3rem) !important;
+        margin-bottom: 8px !important;
+      }
+      h1 { font-size: clamp(1.55rem, 6.6vw, 2.15rem) !important; line-height: 1.16 !important; }
+      .subtitle { font-size: 0.94rem !important; line-height: 1.6 !important; margin-bottom: 18px !important; }
+      .cta-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+      .cta-row .btn, .cta-row .copy-btn {
+        width: 100%;
+        text-align: center;
+        padding: 11px 12px !important;
+        font-size: 0.86rem !important;
+      }
+      .highlights { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .stat { padding: 13px !important; border-radius: 12px !important; }
+      .stat strong { font-size: 1.08rem !important; }
+      section, .analytics-section, .mindset-section { padding: 36px 0 !important; }
+      h2 { font-size: 1.32rem !important; }
+      .filter-bar {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap !important;
+        padding-bottom: 4px;
+      }
+      .filter-btn { white-space: nowrap; flex-shrink: 0; }
+      .gallery-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+      .moment-card, .moment-card.featured { aspect-ratio: 4 / 4.6 !important; }
+      .quote-stage { padding: 20px !important; min-height: auto !important; }
+      .quote-controls { flex-direction: column; align-items: flex-start !important; gap: 10px !important; }
+      .quote-dots { width: 100%; overflow-x: auto; flex-wrap: nowrap !important; padding-bottom: 4px; }
+      .quote-dot { white-space: nowrap; flex-shrink: 0; }
+      .chart-card { padding: 15px !important; border-radius: 16px !important; }
+      .chart-canvas-wrap, .chart-canvas-wrap canvas { min-height: 205px !important; height: 210px !important; }
+      .grid-2, .cred-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+      .card, .cred-card { padding: 16px !important; }
+      .bg-switcher {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: 12px;
+        box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      }
+      footer { padding: 28px 0 74px !important; }
+      .contact-row { gap: 10px 14px !important; font-size: 0.86rem; }
+    }
+
   </style>
 </head>
 <body>
