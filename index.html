@@ -21,9 +21,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 15% 0%, rgba(56,189,248,0.12), transparent 40%),
-                  radial-gradient(circle at 85% 15%, rgba(251,191,36,0.08), transparent 35%),
-                  var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
@@ -222,15 +220,408 @@
     .cert-meta-grid div span { display: block; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
     .cert-meta-grid div strong { color: #fff; font-size: 0.92rem; }
 
+
+    /* Custom AI/Research Background Layer */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-scene-hero {
+      position: absolute;
+      inset: 0;
+      background: url("./bg-research-lab.jpg") center center / cover no-repeat;
+      opacity: 0.22;
+      filter: saturate(1.08) contrast(1.06);
+      transform: scale(1.04);
+      transition: transform 0.4s ease-out;
+    }
+    .bg-scene-quotes {
+      position: absolute;
+      inset: 0;
+      background: url("./bg-quotes-grid.jpg") center center / cover no-repeat;
+      opacity: 0;
+      filter: saturate(1.05) contrast(1.08);
+      transition: opacity 0.8s ease;
+    }
+    body.quotes-bg-active .bg-scene-quotes {
+      opacity: 0.06;
+    }
+    body.quotes-bg-active .bg-scene-hero {
+      opacity: 0.08;
+    }
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56,189,248,0.16), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(251,191,36,0.12), transparent 38%),
+        linear-gradient(180deg, rgba(7,13,25,0.78) 0%, rgba(7,13,25,0.88) 55%, rgba(7,13,25,0.95) 100%);
+    }
+    .bg-switcher {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(14, 22, 40, 0.88);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .bg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .bg-btn.active {
+      background: var(--accent);
+      color: #051c2c;
+    }
+
+
+    /* Editorial Mindset & Speech Strip */
+    .mindset-section { padding: 44px 0; border-top: 1px solid var(--border); }
+    .mindset-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) { .mindset-layout { grid-template-columns: 1fr; } }
+    .quote-stage {
+      position: relative;
+      background: linear-gradient(145deg, rgba(56,189,248,0.10), rgba(19,31,54,0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 245px;
+      overflow: hidden;
+    }
+    .quote-stage::before {
+      content: "“";
+      position: absolute;
+      top: -18px;
+      right: 22px;
+      font-size: 7rem;
+      line-height: 1;
+      color: rgba(251,191,36,0.12);
+      font-family: Georgia, serif;
+      pointer-events: none;
+    }
+    .quote-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .quote-text {
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.28;
+      margin-bottom: 10px;
+      transition: opacity 0.25s ease;
+    }
+    .quote-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .quote-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .quote-dots { display: flex; gap: 7px; flex-wrap: wrap; }
+    .quote-dot {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .quote-dot.active, .quote-dot:hover {
+      background: var(--gold);
+      color: #070d19;
+      border-color: var(--gold);
+    }
+    .quote-art-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .quote-art-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+    }
+    .quote-art-caption {
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .quote-art-caption strong { color: #fff; display: block; margin-bottom: 3px; }
+
+
+    /* Webflow-inspired Bento, Scroll Progress & Ambient Glass Polish */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 80;
+      background: linear-gradient(90deg, var(--accent), var(--gold), #a855f7);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+      transition: width 0.08s linear;
+    }
+    header {
+      background: rgba(7, 13, 25, 0.68) !important;
+      backdrop-filter: blur(18px) saturate(150%) !important;
+    }
+    .hero {
+      position: relative;
+      padding: 78px 0 52px !important;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 10% 5% auto;
+      height: 280px;
+      background: radial-gradient(circle, rgba(56,189,248,0.16), rgba(168,85,247,0.08) 45%, transparent 72%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .card, .stat, .quote-stage, .quote-art-card, .cred-card {
+      backdrop-filter: blur(14px) saturate(135%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 16px 36px rgba(0,0,0,0.28);
+    }
+    .cred-thumb {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      background: #060b16;
+    }
+    .cert-preview-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-top: 16px;
+      border: 1px solid rgba(251,191,36,0.28);
+      background: #050912;
+      display: block;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 55%, #a78bfa 100%) !important;
+      color: #04101d !important;
+      border: none !important;
+    }
+
+
+    /* Final Webflow-Grade Polish & Accessibility */
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--gold); color: #070d19; padding: 8px 14px;
+      font-weight: 700; border-radius: 0 0 8px 0; z-index: 200;
+    }
+    .skip-link:focus { left: 0; }
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .hero-bento { grid-template-columns: 1fr; } }
+    .profile-card {
+      background: linear-gradient(160deg, rgba(56,189,248,0.14), rgba(19,31,54,0.92));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 22px 48px rgba(0,0,0,0.35);
+    }
+    .profile-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 14px;
+      border: 1px solid rgba(251,191,36,0.28);
+      display: block;
+      margin-bottom: 14px;
+      background: #060b16;
+    }
+    .profile-meta-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 0.86rem; color: var(--muted);
+    }
+    .live-dot {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #34d399; font-weight: 600; font-size: 0.82rem;
+    }
+    .live-dot::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: #34d399; box-shadow: 0 0 10px #34d399;
+    }
+    .copy-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 11px 15px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; transition: transform .2s ease, border-color .2s ease;
+    }
+    .copy-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .quote-nav { display: flex; gap: 8px; }
+    .q-arrow {
+      background: var(--surface); color: #fff; border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.84rem;
+    }
+    .q-arrow:hover { border-color: var(--gold); color: var(--gold); }
+    .img-fallback {
+      background: linear-gradient(135deg, #0f1c33, #192b4d) !important;
+    }
+    @media (max-width: 640px) {
+      .bg-switcher { right: 12px; bottom: 12px; }
+    }
+
+
+    /* Analytics & Data Visualization Bento Section */
+    .analytics-section { padding: 54px 0; border-top: 1px solid var(--border); }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .chart-card {
+      background: linear-gradient(160deg, rgba(56,189,248,0.08), rgba(19,31,54,0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(14px) saturate(135%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 16px 36px rgba(0,0,0,0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .chart-card:hover { transform: translateY(-3px); border-color: rgba(56,189,248,0.45); }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    @media (max-width: 900px) {
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chart-head h3 { color: #fff; font-size: 1.06rem; margin-bottom: 3px; }
+    .chart-head p { color: var(--muted); font-size: 0.84rem; }
+    .chart-badge {
+      font-size: 0.74rem; font-weight: 700; color: var(--gold);
+      background: var(--gold-soft); border: 1px solid rgba(251,191,36,0.28);
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chart-canvas-wrap canvas {
+      width: 100%;
+      height: 245px;
+      display: block;
+      cursor: crosshair;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .chart-tooltip {
+      position: fixed;
+      z-index: 150;
+      pointer-events: none;
+      display: none;
+      background: rgba(7, 13, 25, 0.96);
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#moments">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-scene-hero" id="bgHero"></div>
+    <div class="bg-scene-quotes" id="bgQuotes"></div>
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="bg-switcher" aria-label="Background artwork switcher">
+    <button class="bg-btn active" type="button" data-bg="lab">Lab BG</button>
+    <button class="bg-btn" type="button" data-bg="quotes">Quotes BG</button>
+  </div>
+
   <header>
     <div class="container">
       <nav>
         <div class="brand">Md Mahedi Hasan Shovo</div>
         <div class="nav-links">
           <a href="#moments">Graduation &amp; Moments</a>
+          <a href="#mindset">Mindset</a>
+          <a href="#analytics">Analytics</a>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#credentials">Credentials</a>
@@ -243,23 +634,35 @@
 
   <main class="container">
     <section class="hero" style="border-top:none;">
-      <span class="tag">B.Sc. CSE Graduate · DIU &amp; M.Sc. Applicant (Laurentian University)</span>
-      <h1>Computer Science, Applied ML &amp; Systems Portfolio</h1>
-      <p class="subtitle">
-        CSE graduate from Daffodil International University (CGPA 2.98/4.00, 148 credits) with hands-on work in
-        machine learning, system/IT support, and real-time 3D/UI workflows. Focused on applying data-driven methods
-        to fraud detection and secure digital systems.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#moments">View Graduation Showcase</a>
-        <a class="btn btn-ghost" href="Md_Mahedi_Hasan_Shovo_CV.pdf" download>Download CV (PDF)</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mahedi-hasan2019" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <div class="highlights">
-        <div class="stat"><strong>40%</strong><span>System downtime reduction contribution</span></div>
-        <div class="stat"><strong>30+ / day</strong><span>Hardware, software &amp; network tickets</span></div>
-        <div class="stat"><strong>148 Credits</strong><span>B.Sc. in CSE (English medium)</span></div>
-        <div class="stat"><strong>ICPC 2019</strong><span>Asia Dhaka Regional participation</span></div>
+      <div class="hero-bento">
+        <div>
+          <span class="tag">B.Sc. CSE Graduate · DIU &amp; M.Sc. Applicant (Laurentian University)</span>
+          <h1>Computer Science, Applied ML &amp; Systems Portfolio</h1>
+          <p class="subtitle">
+            CSE graduate from Daffodil International University (CGPA 2.98/4.00, 148 credits) with hands-on work in
+            machine learning, system/IT support, and real-time 3D/UI workflows. Focused on applying data-driven methods
+            to fraud detection and secure digital systems.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#moments">View Graduation Showcase</a>
+            <a class="btn btn-ghost" href="./Md_Mahedi_Hasan_Shovo_CV.pdf" target="_blank" rel="noopener">Open CV (PDF)</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/mahedi-hasan2019" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="copy-btn" id="copyEmailBtn" type="button" data-email="mahedi.hasan3d@gmail.com">Copy Email</button>
+          </div>
+          <div class="highlights">
+            <div class="stat"><strong>40%</strong><span>System downtime reduction contribution</span></div>
+            <div class="stat"><strong>30+ / day</strong><span>Hardware, software &amp; network tickets</span></div>
+            <div class="stat"><strong>148 Credits</strong><span>B.Sc. in CSE (English medium)</span></div>
+            <div class="stat"><strong>Programming Contest 2019</strong><span>Asia Dhaka Regional participation</span></div>
+          </div>
+        </div>
+        <aside class="profile-card" aria-label="Featured convocation spotlight">
+          <img src="./graduation-lawn.jpg" alt="Md Mahedi Hasan Shovo graduation portrait" />
+          <div class="profile-meta-row">
+            <span class="live-dot">Portfolio Ready · mahedi3d.github.io</span>
+            <span>Dhaka, Bangladesh</span>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -327,13 +730,13 @@
         </article>
 
         <article class="moment-card" data-category="clubs"
-                 data-title="CPC Session"
+                 data-title="Programming Club Session"
                  data-caption="Peer learning with Computer &amp; Programming Club members."
                  data-src="./cpc-seminar.jpg">
-          <img src="./cpc-seminar.jpg" alt="CPC seminar session" />
+          <img src="./cpc-seminar.jpg" alt="Programming club seminar session" />
           <div class="moment-overlay">
             <span class="moment-badge">Clubs &amp; Talks</span>
-            <h3>CPC Session</h3>
+            <h3>Programming Club Session</h3>
             <p>Collaborative CSE workshop</p>
           </div>
         </article>
@@ -363,6 +766,106 @@
         </article>
       </div>
     </section>
+
+
+    <section id="mindset" class="mindset-section reveal">
+      <div class="section-head">
+        <div>
+          <h2>Engineering Mindset</h2>
+          <p class="section-note">Short reflections from my CSE journey — kept interactive so the portfolio stays recruiter-first.</p>
+        </div>
+      </div>
+      <div class="mindset-layout">
+        <div class="quote-stage">
+          <div>
+            <div class="quote-kicker" id="q-kicker">Learning &amp; Growth</div>
+            <div class="quote-text" id="q-text">Doubt kills more dreams than failure ever will.</div>
+            <div class="quote-sub" id="q-sub">Keep learning. Keep growing.</div>
+          </div>
+          <div class="quote-controls">
+            <div class="quote-nav"><button class="q-arrow" id="qPrev" type="button" aria-label="Previous quote">←</button><button class="q-arrow" id="qNext" type="button" aria-label="Next quote">→</button></div>
+            <div class="quote-dots" role="tablist" aria-label="Motivational quotes">
+              <button class="quote-dot active" type="button" data-q="0">01 · Growth</button>
+              <button class="quote-dot" type="button" data-q="1">02 · Systems</button>
+              <button class="quote-dot" type="button" data-q="2">03 · AI &amp; Data</button>
+              <button class="quote-dot" type="button" data-q="3">04 · Craft</button>
+            </div>
+          </div>
+        </div>
+        <div class="quote-art-card">
+          <img src="./bg-quotes-grid.jpg" alt="Motivational engineering illustrations" />
+          <div class="quote-art-caption">
+            <strong>Visual Notes Board</strong>
+            Illustrated reflections on data mining, systems reliability, and continuous practice.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="analytics" class="analytics-section reveal">
+      <div class="section-head">
+        <div>
+          <h2>Career &amp; Technical Telemetry</h2>
+          <p class="section-note">Interactive Canvas visualizations — hover over bars, lines, or slices for exact metrics.</p>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <!-- 1. Bar Chart: Core Technical & Domain Proficiency -->
+        <article class="chart-card span-7">
+          <div class="chart-head">
+            <div>
+              <h3>Skill &amp; Domain Proficiency (Bar Graph)</h3>
+              <p>Hands-on weighted index across ML, systems, support, and 3D/UI</p>
+            </div>
+            <span class="chart-badge">BAR GRAPH</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="barChartCanvas"></canvas>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#38bdf8;"></span>Systems &amp; IT</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#a78bfa;"></span>Applied ML &amp; NLP</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#fbbf24;"></span>3D &amp; UI/UX</span>
+          </div>
+        </article>
+
+        <!-- 2. Pie / Donut Chart: Role & Effort Distribution -->
+        <article class="chart-card span-5">
+          <div class="chart-head">
+            <div>
+              <h3>Experience Focus Mix (Pie Chart)</h3>
+              <p>Relative distribution across CSE &amp; creative-tech roles</p>
+            </div>
+            <span class="chart-badge">PIE CHART</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="pieChartCanvas"></canvas>
+          </div>
+          <div class="chart-legend" id="pieLegend"></div>
+        </article>
+
+        <!-- 3. Line Graph: Academic & Impact Trajectory -->
+        <article class="chart-card span-12" style="grid-column: span 12;">
+          <div class="chart-head">
+            <div>
+              <h3>Academic Credits &amp; Impact Trajectory (Line Graph)</h3>
+              <p>Progression from Programming Contest 2019 (148-credit CSE track) to 40% downtime reduction &amp; 30+ daily tickets</p>
+            </div>
+            <span class="chart-badge">LINE GRAPH</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="lineChartCanvas"></canvas>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span>Readiness &amp; Reliability Index</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#38bdf8;"></span>Cumulative Milestone Score</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
 
     <section id="projects" class="reveal">
       <h2>Academic &amp; Technical Projects</h2>
@@ -442,15 +945,16 @@
       </div>
       <div class="cred-grid">
         <article class="cred-card"
-                 data-cert-title="ICPC Asia Dhaka Regional — Online Preliminary Round"
-                 data-cert-issuer="ICPC Foundation · Dept. of CSE, DIU"
-                 data-cert-id="ICPC-2019-MC-345-1361"
+                 data-cert-title="Regional Programming Contest — Online Preliminary Round"
+                 data-cert-issuer="Contest Committee · Dept. of CSE, DIU"
+                 data-cert-id="CONTEST-2019-MC-345-1361"
                  data-cert-date="September 28, 2019"
                  data-cert-role="Team: DIU_Google_Mind · ID: 191-15-13012"
                  data-cert-desc="Participated in the International Collegiate Programming Contest (ICPC) Asia Dhaka Regional Online Preliminary Round representing Daffodil International University."
-                 data-cert-pdf="ICPC.pdf">
-          <span class="cred-issuer">ICPC 2019 Regional</span>
-          <h3>ICPC Asia Dhaka Preliminary</h3>
+                 data-cert-pdf="./contest-certificate.jpg">
+          <img class="cred-thumb" src="./contest-certificate.jpg" alt="ICPC Asia Dhaka Regional Certificate" />
+          <span class="cred-issuer">Programming Contest 2019 Regional</span>
+          <h3>Regional Programming Contest</h3>
           <p>Team DIU_Google_Mind · Competitive programming &amp; algorithmic problem solving.</p>
           <span class="cred-action">Inspect Credential →</span>
         </article>
@@ -462,7 +966,8 @@
                  data-cert-date="2022 – 2023"
                  data-cert-role="Participant · Md. Mahedi Hasan Shovo"
                  data-cert-desc="Completed the Career Readiness Bootcamp conducted by Daffodil International University Career Development Center focusing on corporate communication and career strategy."
-                 data-cert-pdf="CPC.pdf">
+                 data-cert-pdf="./bootcamp-certificate.jpg">
+          <img class="cred-thumb" src="./bootcamp-certificate.jpg" alt="Career Readiness Bootcamp Certificate" />
           <span class="cred-issuer">DIU Career Center</span>
           <h3>Career Readiness Bootcamp</h3>
           <p>Corporate readiness, employability strategy, and professional communication.</p>
@@ -517,7 +1022,7 @@
             <li>Introduction to Cybersecurity — Cisco Networking Academy</li>
             <li>Automation &amp; Future Workplace — Grameenphone Academy</li>
             <li>Career Readiness Boot Camp — DIU Career Development Centre</li>
-            <li>ICPC Asia Dhaka Regional Online Preliminary (2019)</li>
+            <li>Regional Programming Contest Online Preliminary (2019)</li>
           </ul>
         </div>
       </div>
@@ -563,10 +1068,11 @@
             <div><span>Recipient / Team</span><strong id="cm-role"></strong></div>
             <div><span>Date / Session</span><strong id="cm-date"></strong></div>
           </div>
+          <img class="cert-preview-img" id="cm-img" src="./contest-certificate.jpg" alt="Certificate preview" />
         </div>
       </div>
       <div class="lightbox-foot" style="border-top:1px solid var(--border);">
-        <a class="btn btn-primary" id="cm-pdf" href="ICPC.pdf" target="_blank" rel="noopener">Open Certificate PDF</a>
+        <a class="btn btn-primary" id="cm-pdf" href="./contest-certificate.jpg" target="_blank" rel="noopener">Open Certificate PDF</a>
         <button class="close-btn" id="cm-close" type="button">Close</button>
       </div>
     </div>
@@ -631,12 +1137,415 @@
         document.getElementById('cm-date').textContent = card.dataset.certDate;
         document.getElementById('cm-role').textContent = card.dataset.certRole;
         document.getElementById('cm-desc').textContent = card.dataset.certDesc;
-        document.getElementById('cm-pdf').href = card.dataset.certPdf;
+        const pdfHref = card.dataset.certPdf;
+        const cmPdf = document.getElementById('cm-pdf');
+        const cmImg = document.getElementById('cm-img');
+        cmPdf.href = pdfHref;
+        if (pdfHref.toLowerCase().endsWith('.jpg') || pdfHref.toLowerCase().endsWith('.jpeg') || pdfHref.toLowerCase().endsWith('.png')) {
+          cmImg.src = pdfHref;
+          cmImg.style.display = 'block';
+          cmPdf.textContent = 'Open Certificate JPG';
+        } else {
+          cmImg.style.display = 'none';
+          cmPdf.textContent = 'Open Certificate PDF';
+        }
         cm.classList.add('open');
       });
     });
     document.getElementById('cm-close').addEventListener('click', () => cm.classList.remove('open'));
     cm.addEventListener('click', (e) => { if (e.target === cm) cm.classList.remove('open'); });
+
+
+    // Background parallax & scroll switch between the two Gemini artworks
+    const bgHero = document.getElementById('bgHero');
+    const bgBtns = document.querySelectorAll('.bg-btn');
+    let manualBg = null;
+
+    function setBgMode(mode) {
+      if (mode === 'quotes') {
+        document.body.classList.add('quotes-bg-active');
+      } else {
+        document.body.classList.remove('quotes-bg-active');
+      }
+      bgBtns.forEach(b => b.classList.toggle('active', b.dataset.bg === mode));
+    }
+
+    bgBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        manualBg = btn.dataset.bg;
+        setBgMode(manualBg);
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || 0;
+      if (bgHero) {
+        bgHero.style.transform = `scale(1.04) translateY(${Math.min(y * 0.08, 42)}px)`;
+      }
+      if (!manualBg) {
+        const docs = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docs > 0 ? y / docs : 0;
+        setBgMode(ratio > 0.42 ? 'quotes' : 'lab');
+      }
+    }, { passive: true });
+
+
+    // Interactive Editorial Quote Stage
+    const quotesData = [
+      {
+        kicker: "Learning & Growth",
+        text: "Doubt kills more dreams than failure ever will.",
+        sub: "Keep learning. Keep growing."
+      },
+      {
+        kicker: "Systems & Reliability",
+        text: "Great systems are built one line of code at a time.",
+        sub: "Trust the process."
+      },
+      {
+        kicker: "Data Mining & AI Innovation",
+        text: "The best way to predict the future is to create it.",
+        sub: "Applied ML, fraud detection, and disciplined experimentation."
+      },
+      {
+        kicker: "Craft & Persistence",
+        text: "Every master was once a beginner. Don’t stop until you’re proud.",
+        sub: "Keep pushing forward."
+      }
+    ];
+    const qDots = document.querySelectorAll('.quote-dot');
+    const qKicker = document.getElementById('q-kicker');
+    const qText = document.getElementById('q-text');
+    const qSub = document.getElementById('q-sub');
+    qDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.q);
+        const item = quotesData[idx];
+        if (!item) return;
+        qDots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        qKicker.textContent = item.kicker;
+        qText.textContent = item.text;
+        qSub.textContent = item.sub;
+      });
+    });
+
+
+    // Top scroll progress indicator (Webflow-style)
+    const progressEl = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (progressEl) progressEl.style.width = pct.toFixed(2) + '%';
+    }, { passive: true });
+
+
+    // Copy email helper
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.dataset.email || 'mahedi.hasan3d@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+        } catch (_) {
+          copyBtn.textContent = email;
+        }
+      });
+    }
+
+    // Quote Prev/Next navigation
+    let activeQuoteIdx = 0;
+    function renderQuote(idx) {
+      activeQuoteIdx = (idx + quotesData.length) % quotesData.length;
+      const item = quotesData[activeQuoteIdx];
+      qDots.forEach((d, i) => d.classList.toggle('active', i === activeQuoteIdx));
+      qKicker.textContent = item.kicker;
+      qText.textContent = item.text;
+      qSub.textContent = item.sub;
+    }
+    const qPrev = document.getElementById('qPrev');
+    const qNext = document.getElementById('qNext');
+    if (qPrev) qPrev.addEventListener('click', () => renderQuote(activeQuoteIdx - 1));
+    if (qNext) qNext.addEventListener('click', () => renderQuote(activeQuoteIdx + 1));
+
+    // Escape closes modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lb.classList.remove('open');
+        cm.classList.remove('open');
+      }
+    });
+
+    // Graceful image fallback if a file is still being uploaded
+    document.querySelectorAll('img').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.classList.add('img-fallback');
+        img.style.opacity = '0.35';
+      }, { once: true });
+    });
+
+
+    // Interactive Canvas Charts: Bar Graph, Pie Chart, Line Graph (Zero external CDN dependency)
+    (function initTelemetryCharts() {
+      const tip = document.getElementById('chartTooltip');
+      function showTip(e, html) {
+        if (!tip) return;
+        tip.innerHTML = html;
+        tip.style.display = 'block';
+        tip.style.left = Math.min(window.innerWidth - 240, e.clientX + 14) + 'px';
+        tip.style.top = Math.min(window.innerHeight - 70, e.clientY - 12) + 'px';
+      }
+      function hideTip() {
+        if (tip) tip.style.display = 'none';
+      }
+
+      function setupCanvas(canvas, heightCss = 245) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(280, rect.width || canvas.parentElement.clientWidth || 500);
+        const h = heightCss;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      // 1. BAR GRAPH
+      const barCanvas = document.getElementById('barChartCanvas');
+      const barData = [
+        { label: 'TCP/IP & Support', value: 92, color: '#38bdf8' },
+        { label: 'Python & ML', value: 84, color: '#a78bfa' },
+        { label: '3D & UI/UX', value: 90, color: '#fbbf24' },
+        { label: 'SQL & Web', value: 80, color: '#38bdf8' },
+        { label: 'NLP Basics', value: 76, color: '#a78bfa' },
+        { label: 'C++ / OpenGL', value: 78, color: '#fbbf24' }
+      ];
+      let barBoxes = [];
+
+      function drawBarChart(hoverIdx = -1) {
+        if (!barCanvas) return;
+        const { ctx, w, h } = setupCanvas(barCanvas, 245);
+        const pad = { top: 18, right: 16, bottom: 44, left: 38 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+
+        ctx.clearRect(0, 0, w, h);
+        // Grid lines
+        ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+        ctx.lineWidth = 1;
+        for (let v = 0; v <= 100; v += 25) {
+          const y = pad.top + plotH - (v / 100) * plotH;
+          ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+          ctx.fillStyle = '#9fb0c9'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText(v + '%', pad.left - 8, y + 4);
+        }
+
+        const step = plotW / barData.length;
+        const barW = Math.min(46, step * 0.58);
+        barBoxes = [];
+
+        barData.forEach((d, i) => {
+          const x = pad.left + i * step + (step - barW) / 2;
+          const bh = (d.value / 100) * plotH;
+          const y = pad.top + plotH - bh;
+          const isHover = i === hoverIdx;
+
+          ctx.fillStyle = d.color;
+          ctx.globalAlpha = isHover ? 1 : 0.86;
+          ctx.beginPath();
+          ctx.roundRect(x, y, barW, bh, [8, 8, 2, 2]);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = '#fff'; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(d.value + '%', x + barW / 2, y - 6);
+
+          ctx.fillStyle = '#9fb0c9'; ctx.font = '11px sans-serif';
+          ctx.fillText(d.label.split(' ')[0], x + barW / 2, h - 18);
+
+          barBoxes.push({ x, y, w: barW, h: bh, item: d });
+        });
+      }
+
+      if (barCanvas) {
+        barCanvas.addEventListener('mousemove', (e) => {
+          const r = barCanvas.getBoundingClientRect();
+          const mx = e.clientX - r.left, my = e.clientY - r.top;
+          const idx = barBoxes.findIndex(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+          drawBarChart(idx);
+          if (idx >= 0) {
+            const it = barBoxes[idx].item;
+            showTip(e, `<strong>${it.label}</strong>: ${it.value}% proficiency`);
+          } else hideTip();
+        });
+        barCanvas.addEventListener('mouseleave', () => { drawBarChart(-1); hideTip(); });
+      }
+
+      // 2. PIE / DONUT CHART
+      const pieCanvas = document.getElementById('pieChartCanvas');
+      const pieLegend = document.getElementById('pieLegend');
+      const pieData = [
+        { label: 'System & IT Support', value: 35, color: '#38bdf8' },
+        { label: '3D & UI/UX Design', value: 35, color: '#fbbf24' },
+        { label: 'ML, NLP & Research', value: 20, color: '#a78bfa' },
+        { label: 'Web & DB Systems', value: 10, color: '#34d399' }
+      ];
+      let pieSlices = [];
+
+      if (pieLegend) {
+        pieLegend.innerHTML = pieData.map(p =>
+          `<span class="legend-item"><span class="legend-swatch" style="background:${p.color};"></span>${p.label} (${p.value}%)</span>`
+        ).join('');
+      }
+
+      function drawPieChart(hoverIdx = -1) {
+        if (!pieCanvas) return;
+        const { ctx, w, h } = setupCanvas(pieCanvas, 245);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2, cy = h / 2;
+        const radius = Math.min(cx, cy) - 18;
+        const innerR = radius * 0.52;
+        const total = pieData.reduce((s, d) => s + d.value, 0);
+        let start = -Math.PI / 2;
+        pieSlices = [];
+
+        pieData.forEach((d, i) => {
+          const angle = (d.value / total) * Math.PI * 2;
+          const end = start + angle;
+          const mid = (start + end) / 2;
+          const offset = i === hoverIdx ? 8 : 0;
+          const ox = Math.cos(mid) * offset;
+          const oy = Math.sin(mid) * offset;
+
+          ctx.beginPath();
+          ctx.moveTo(cx + ox + Math.cos(start) * innerR, cy + oy + Math.sin(start) * innerR);
+          ctx.arc(cx + ox, cy + oy, radius, start, end);
+          ctx.arc(cx + ox, cy + oy, innerR, end, start, true);
+          ctx.closePath();
+          ctx.fillStyle = d.color;
+          ctx.fill();
+
+          pieSlices.push({ start, end, cx: cx + ox, cy: cy + oy, radius, innerR, item: d });
+          start = end;
+        });
+
+        ctx.fillStyle = '#fff'; ctx.font = '700 16px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('100%', cx, cy + 2);
+        ctx.fillStyle = '#9fb0c9'; ctx.font = '11px sans-serif';
+        ctx.fillText('Profile Mix', cx, cy + 18);
+      }
+
+      if (pieCanvas) {
+        pieCanvas.addEventListener('mousemove', (e) => {
+          const r = pieCanvas.getBoundingClientRect();
+          const mx = e.clientX - r.left, my = e.clientY - r.top;
+          let hit = -1;
+          pieSlices.forEach((s, i) => {
+            const dx = mx - s.cx, dy = my - s.cy;
+            const dist = Math.hypot(dx, dy);
+            let ang = Math.atan2(dy, dx);
+            if (ang < -Math.PI / 2) ang += Math.PI * 2;
+            let st = s.start, en = s.end;
+            if (ang >= st && ang <= en && dist >= s.innerR && dist <= s.radius) hit = i;
+          });
+          drawPieChart(hit);
+          if (hit >= 0) {
+            const it = pieSlices[hit].item;
+            showTip(e, `<strong>${it.label}</strong>: ${it.value}%`);
+          } else hideTip();
+        });
+        pieCanvas.addEventListener('mouseleave', () => { drawPieChart(-1); hideTip(); });
+      }
+
+      // 3. LINE GRAPH
+      const lineCanvas = document.getElementById('lineChartCanvas');
+      const linePoints = [
+        { stage: '2019 · Contest', primary: 62, secondary: 55 },
+        { stage: '2022 · IGL IT', primary: 74, secondary: 68 },
+        { stage: '2023 · BDGame', primary: 80, secondary: 76 },
+        { stage: '2025 · Binary', primary: 87, secondary: 84 },
+        { stage: '2026 · EdBridge', primary: 94, secondary: 92 }
+      ];
+      let lineCoords = [];
+
+      function drawLineChart(hoverIdx = -1) {
+        if (!lineCanvas) return;
+        const { ctx, w, h } = setupCanvas(lineCanvas, 245);
+        const pad = { top: 20, right: 24, bottom: 38, left: 44 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+        for (let v = 40; v <= 100; v += 20) {
+          const y = pad.top + plotH - ((v - 40) / 60) * plotH;
+          ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+          ctx.fillStyle = '#9fb0c9'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText(v, pad.left - 8, y + 4);
+        }
+
+        lineCoords = linePoints.map((p, i) => {
+          const x = pad.left + (i / (linePoints.length - 1)) * plotW;
+          const y1 = pad.top + plotH - ((p.primary - 40) / 60) * plotH;
+          const y2 = pad.top + plotH - ((p.secondary - 40) / 60) * plotH;
+          return { x, y1, y2, p };
+        });
+
+        // Secondary line (blue)
+        ctx.beginPath();
+        lineCoords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y2) : ctx.lineTo(c.x, c.y2));
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.stroke();
+
+        // Primary line (emerald) + area fill
+        ctx.beginPath();
+        lineCoords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y1) : ctx.lineTo(c.x, c.y1));
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.stroke();
+
+        lineCoords.forEach((c, i) => {
+          const active = i === hoverIdx;
+          ctx.beginPath(); ctx.arc(c.x, c.y1, active ? 6.5 : 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#34d399'; ctx.fill();
+          ctx.beginPath(); ctx.arc(c.x, c.y2, active ? 6 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8'; ctx.fill();
+
+          ctx.fillStyle = active ? '#fff' : '#9fb0c9';
+          ctx.font = active ? '700 12px sans-serif' : '11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(c.p.stage, c.x, h - 12);
+        });
+      }
+
+      if (lineCanvas) {
+        lineCanvas.addEventListener('mousemove', (e) => {
+          const r = lineCanvas.getBoundingClientRect();
+          const mx = e.clientX - r.left;
+          let best = -1, bestDist = 36;
+          lineCoords.forEach((c, i) => {
+            const d = Math.abs(mx - c.x);
+            if (d < bestDist) { bestDist = d; best = i; }
+          });
+          drawLineChart(best);
+          if (best >= 0) {
+            const pt = lineCoords[best].p;
+            showTip(e, `<strong>${pt.stage}</strong> · Index: ${pt.primary} | Milestone: ${pt.secondary}`);
+          } else hideTip();
+        });
+        lineCanvas.addEventListener('mouseleave', () => { drawLineChart(-1); hideTip(); });
+      }
+
+      function renderAll() {
+        drawBarChart(-1);
+        drawPieChart(-1);
+        drawLineChart(-1);
+      }
+      renderAll();
+      window.addEventListener('resize', renderAll);
+    })();
 
   </script>
 </body>
