@@ -895,6 +895,32 @@
       .moment-card:hover { transform: none !important; }
     }
 
+
+    /* v13 Auto-Rotating Mindset Quotes (01..04) with smooth fade & pause-on-hover */
+    .quote-stage.quote-animating #q-kicker,
+    .quote-stage.quote-animating #q-text,
+    .quote-stage.quote-animating #q-sub {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    #q-kicker, #q-text, #q-sub {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .quote-progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .quote-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      transition: width 0.1s linear;
+    }
+
   </style>
 </head>
 <body>
@@ -1078,6 +1104,7 @@
             <div class="quote-text" id="q-text">Doubt kills more dreams than failure ever will.</div>
             <div class="quote-sub" id="q-sub">Keep learning. Keep growing.</div>
           </div>
+          <div class="quote-progress-track" aria-hidden="true"><div class="quote-progress-fill" id="quoteProgressFill"></div></div>
           <div class="quote-controls">
             <div class="quote-nav"><button class="q-arrow" id="qPrev" type="button" aria-label="Previous quote">←</button><button class="q-arrow" id="qNext" type="button" aria-label="Next quote">→</button></div>
             <div class="quote-dots" role="tablist" aria-label="Motivational quotes">
@@ -1855,6 +1882,85 @@
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => window.dispatchEvent(new Event('resize')), 180);
       }, { passive: true });
+    })();
+
+
+    // v13 Auto-rotation for Engineering Mindset 01..04 quotes
+    (function initAutoQuoteRotation() {
+      const stage = document.querySelector('.quote-stage');
+      const fill = document.getElementById('quoteProgressFill');
+      if (!stage || !Array.isArray(quotesData) || quotesData.length < 2) return;
+
+      const INTERVAL_MS = 4500;
+      let current = 0;
+      let elapsed = 0;
+      let paused = false;
+      let lastTick = performance.now();
+
+      function applyQuote(idx, animate = true) {
+        current = (idx + quotesData.length) % quotesData.length;
+        const item = quotesData[current];
+        const doSwap = () => {
+          qDots.forEach((d, i) => d.classList.toggle('active', i === current));
+          if (qKicker) qKicker.textContent = item.kicker;
+          if (qText) qText.textContent = item.text;
+          if (qSub) qSub.textContent = item.sub;
+          if (typeof activeQuoteIdx !== 'undefined') activeQuoteIdx = current;
+        };
+
+        if (!animate) {
+          doSwap();
+          return;
+        }
+        stage.classList.add('quote-animating');
+        setTimeout(() => {
+          doSwap();
+          stage.classList.remove('quote-animating');
+        }, 180);
+      }
+
+      qDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          elapsed = 0;
+          applyQuote(Number(dot.dataset.q) || 0, true);
+        });
+      });
+
+      if (qPrev) {
+        qPrev.addEventListener('click', () => {
+          elapsed = 0;
+          applyQuote(current - 1, true);
+        }, { capture: true });
+      }
+      if (qNext) {
+        qNext.addEventListener('click', () => {
+          elapsed = 0;
+          applyQuote(current + 1, true);
+        }, { capture: true });
+      }
+
+      stage.addEventListener('mouseenter', () => { paused = true; });
+      stage.addEventListener('mouseleave', () => { paused = false; lastTick = performance.now(); });
+      stage.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+      stage.addEventListener('touchend', () => { paused = false; lastTick = performance.now(); }, { passive: true });
+
+      function step(now) {
+        if (!paused) {
+          elapsed += now - lastTick;
+          if (elapsed >= INTERVAL_MS) {
+            elapsed = 0;
+            applyQuote(current + 1, true);
+          }
+          if (fill) {
+            fill.style.width = Math.min(100, (elapsed / INTERVAL_MS) * 100).toFixed(1) + '%';
+          }
+        }
+        lastTick = now;
+        requestAnimationFrame(step);
+      }
+
+      applyQuote(0, false);
+      requestAnimationFrame(step);
     })();
 
   </script>
